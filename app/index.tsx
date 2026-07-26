@@ -17,7 +17,8 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as Yup from "yup";
 
-import { auth } from "../src/firebase/firebaseConfig";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { auth, db } from "../src/firebase/firebaseConfig";
 
 interface EmployeeFormValues {
   employeeId: string;
@@ -113,6 +114,16 @@ export default function HomeScreen() {
   };
 
   const handleSignOut = (): void => {
+    if (Platform.OS === "web") {
+      const confirmed = window.confirm("Are you sure you want to sign out?");
+
+      if (confirmed) {
+        void performSignOut();
+      }
+
+      return;
+    }
+
     Alert.alert("Sign Out", "Are you sure you want to sign out?", [
       {
         text: "Cancel",
@@ -166,6 +177,19 @@ export default function HomeScreen() {
             </Pressable>
           </View>
 
+          <Pressable
+            style={({ pressed }) => [
+              styles.viewRecordsButton,
+              pressed ? styles.viewRecordsButtonPressed : null,
+            ]}
+            onPress={() => router.push("/records")}
+            accessibilityRole="button"
+            accessibilityLabel="View submitted records"
+          >
+            <Text style={styles.viewRecordsIcon}>📋</Text>
+            <Text style={styles.viewRecordsButtonText}>View Records</Text>
+          </Pressable>
+
           <View style={styles.formCard}>
             <Text style={styles.heading}>Employee Information Form</Text>
 
@@ -177,7 +201,7 @@ export default function HomeScreen() {
               initialValues={initialValues}
               validationSchema={employeeSchema}
               validateOnMount
-              onSubmit={(values, { resetForm, setSubmitting }) => {
+              onSubmit={async (values, { resetForm, setSubmitting }) => {
                 try {
                   const preparedValues = {
                     employeeId: values.employeeId.trim(),
@@ -185,19 +209,26 @@ export default function HomeScreen() {
                     lastName: values.lastName.trim(),
                     email: values.email.trim().toLowerCase(),
                     phone: values.phone,
+                    userId: auth.currentUser?.uid,
+                    createdAt: serverTimestamp(),
                   };
 
-                  console.log("Employee form values:", preparedValues);
+                  if (!preparedValues.userId) {
+                    throw new Error("No authenticated user found.");
+                  }
 
-                  Alert.alert(
-                    "Form Validated",
-                    "Employee information is ready to be saved to Firestore.",
+                  await addDoc(
+                    collection(db, "employeeSubmissions"),
+                    preparedValues,
                   );
 
-                  /*
-                   * Joshua can replace this section with the
-                   * Firestore create operation.
-                   */
+                  console.log("Employee form values saved:", preparedValues);
+
+                  Alert.alert(
+                    "Success",
+                    "Employee information has been saved successfully.",
+                  );
+
                   resetForm();
                 } catch (error) {
                   console.error("Employee form submission error:", error);
@@ -549,5 +580,42 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     columnGap: 10,
+  },
+  viewRecordsButton: {
+    width: "100%",
+    maxWidth: 560,
+    alignSelf: "center",
+    backgroundColor: "#FFFFFF",
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: "#2563EB",
+    minHeight: 52,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    columnGap: 8,
+    marginBottom: 18,
+    elevation: 2,
+    shadowColor: "#000000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+  },
+
+  viewRecordsButtonPressed: {
+    backgroundColor: "#EFF6FF",
+  },
+
+  viewRecordsIcon: {
+    fontSize: 17,
+  },
+
+  viewRecordsButtonText: {
+    color: "#2563EB",
+    fontSize: 16,
+    fontWeight: "700",
   },
 });

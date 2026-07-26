@@ -430,77 +430,60 @@ const styles = StyleSheet.create({
 
   scrollContent: {
     flexGrow: 1,
-    paddingHorizontal: 20,
-    paddingTop: 18,
-    paddingBottom: 30,
-  },
-
-  headerCard: {
-    width: "100%",
-    maxWidth: 560,
-    alignSelf: "center",
-    backgroundColor: "#FFFFFF",
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 18,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    columnGap: 12,
-    elevation: 3,
-    shadowColor: "#000000",
-    shadowOffset: {
-      width: 0,
-      height: 3,
-    },
-    shadowOpacity: 0.07,
-    shadowRadius: 8,
-  },
-
-  userInformation: {
-    flex: 1,
-  },
-
-  welcomeText: {
-    color: "#0F172A",
-    fontSize: 18,
-    fontWeight: "700",
-  },
-
-  userEmail: {
-    color: "#64748B",
-    fontSize: 13,
-    marginTop: 4,
-  },
-
-  signOutButton: {
-    minHeight: 42,
-    minWidth: 90,
-    borderRadius: 10,
-    backgroundColor: "#DC2626",
-    alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: 14,
+    paddingHorizontal: 22,
+    paddingVertical: 24,
   },
 
-  signOutButtonDisabled: {
-    backgroundColor: "#FCA5A5",
+  header: {
+    alignItems: "center",
+    marginBottom: 28,
+    position: "relative",
   },
 
-  signOutButtonText: {
-    color: "#FFFFFF",
-    fontSize: 14,
+  backButton: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    padding: 8,
+    zIndex: 1,
+  },
+
+  backButtonDisabled: {
+    opacity: 0.45,
+  },
+
+  iconContainer: {
+    width: 84,
+    height: 84,
+    borderRadius: 42,
+    backgroundColor: "#DBEAFE",
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: 16,
+  },
+
+  title: {
+    fontSize: 30,
     fontWeight: "700",
+    color: "#0F172A",
+  },
+
+  subtitle: {
+    marginTop: 8,
+    fontSize: 15,
+    color: "#64748B",
+    textAlign: "center",
+    lineHeight: 21,
   },
 
   formCard: {
     width: "100%",
-    maxWidth: 560,
+    maxWidth: 520,
     alignSelf: "center",
     backgroundColor: "#FFFFFF",
     borderRadius: 18,
-    padding: 22,
-    elevation: 4,
+    padding: 20,
     shadowColor: "#000000",
     shadowOffset: {
       width: 0,
@@ -508,68 +491,93 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.08,
     shadowRadius: 10,
-  },
-
-  heading: {
-    fontSize: 25,
-    fontWeight: "700",
-    color: "#0F172A",
-    textAlign: "center",
-  },
-
-  subheading: {
-    fontSize: 14,
-    color: "#64748B",
-    textAlign: "center",
-    marginTop: 6,
-    marginBottom: 22,
+    elevation: 4,
   },
 
   label: {
-    color: "#334155",
     fontSize: 14,
     fontWeight: "600",
+    color: "#334155",
     marginBottom: 7,
+    marginTop: 8,
   },
 
-  input: {
-    minHeight: 52,
+  inputContainer: {
+    minHeight: 54,
     borderWidth: 1,
     borderColor: "#CBD5E1",
-    borderRadius: 10,
+    borderRadius: 12,
+    flexDirection: "row",
+    alignItems: "center",
     backgroundColor: "#F8FAFC",
-    color: "#0F172A",
-    fontSize: 16,
-    paddingHorizontal: 14,
-    marginBottom: 7,
+    paddingHorizontal: 13,
   },
 
-  inputError: {
+  inputContainerError: {
     borderColor: "#DC2626",
     backgroundColor: "#FEF2F2",
   },
 
-  error: {
-    color: "#DC2626",
-    fontSize: 12,
-    marginBottom: 10,
+  inputContainerSuccess: {
+    borderColor: "#16A34A",
+    backgroundColor: "#F0FDF4",
   },
 
-  submitButton: {
-    backgroundColor: "#2563EB",
-    borderRadius: 10,
-    minHeight: 52,
-    alignItems: "center",
-    justifyContent: "center",
+  inputIcon: {
+    marginRight: 9,
+  },
+
+  input: {
+    flex: 1,
+    fontSize: 16,
+    color: "#0F172A",
+    paddingVertical: 13,
+  },
+
+  eyeButton: {
+    padding: 5,
+  },
+
+  errorText: {
+    color: "#DC2626",
+    fontSize: 12,
+    marginTop: 5,
+    marginBottom: 3,
+  },
+
+  successText: {
+    color: "#16A34A",
+    fontSize: 12,
+    marginTop: 5,
+    marginBottom: 3,
+  },
+
+  forgotButton: {
+    alignSelf: "flex-end",
     marginTop: 12,
+    marginBottom: 18,
+  },
+
+  forgotText: {
+    color: "#2563EB",
+    fontSize: 14,
+    fontWeight: "600",
+  },
+
+  signInButton: {
+    backgroundColor: "#2563EB",
+    borderRadius: 12,
+    minHeight: 52,
+    justifyContent: "center",
+    alignItems: "center",
     paddingHorizontal: 16,
   },
 
-  submitButtonDisabled: {
+  signInButtonDisabled: {
     backgroundColor: "#93C5FD",
   },
 
-  submitButtonText: {
+  signInButtonText: {
     color: "#FFFFFF",
     fontSize: 16,
     fontWeight: "700",
@@ -581,41 +589,31 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     columnGap: 10,
   },
-  viewRecordsButton: {
-    width: "100%",
-    maxWidth: 560,
-    alignSelf: "center",
-    backgroundColor: "#FFFFFF",
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: "#2563EB",
-    minHeight: 52,
-    flexDirection: "row",
+
+  resetButton: {
+    marginTop: 12,
     alignItems: "center",
-    justifyContent: "center",
-    columnGap: 8,
-    marginBottom: 18,
-    elevation: 2,
-    shadowColor: "#000000",
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.05,
-    shadowRadius: 6,
+    paddingVertical: 4,
   },
 
-  viewRecordsButtonPressed: {
-    backgroundColor: "#EFF6FF",
+  resetButtonText: {
+    fontSize: 12,
+    color: "#64748B",
   },
 
-  viewRecordsIcon: {
-    fontSize: 17,
+  accountLink: {
+    marginTop: 18,
+    paddingVertical: 4,
   },
 
-  viewRecordsButtonText: {
+  accountText: {
+    textAlign: "center",
+    fontSize: 14,
+    color: "#64748B",
+  },
+
+  signUpText: {
     color: "#2563EB",
-    fontSize: 16,
     fontWeight: "700",
   },
 });
